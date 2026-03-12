@@ -1,0 +1,60 @@
+
+// Session Monitor for Heartbeat Check
+class SessionMonitor {
+  static final SessionMonitor _instance = SessionMonitor._internal();
+  factory SessionMonitor() => _instance;
+  SessionMonitor._internal();
+
+  Timer? _timer;
+  bool _isMonitoring = false;
+
+  void startMonitoring() {
+    if (_isMonitoring) return;
+    _isMonitoring = true;
+    print("Session Monitor: Started");
+    _checkSession(); // Check immediately
+    _timer = Timer.periodic(const Duration(seconds: 10), (timer) {
+      _checkSession();
+    });
+  }
+
+  void stopMonitoring() {
+    _timer?.cancel();
+    _isMonitoring = false;
+    print("Session Monitor: Stopped");
+  }
+
+  Future<void> _checkSession() async {
+    try {
+      // Use the same hardcoded IP as the login check
+      final response = await http.get(
+        Uri.parse('http://192.168.10.110:8012/api/session-heartbeat/'),
+        headers: {'Content-Type': 'application/json'},
+      );
+
+      if (response.statusCode != 200) {
+        // Session is invalid (401, 403, or explicit logout logic)
+        print("Session Monitor: Invalid Session (${response.statusCode}). Logging out...");
+        _handleLogout();
+      } else {
+        // Optional: Print heartbeat success for debug
+        // print("Session Monitor: Heartbeat OK");
+      }
+    } catch (e) {
+      print("Session Monitor: Connection Error: $e");
+      // Do not logout on connection error to avoid UX issues on flaky networks
+    }
+  }
+
+  Future<void> _handleLogout() async {
+    stopMonitoring();
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.clear(); // Clear all local data
+
+    // Use global navigator key to redirect to Splash/Login
+    navigatorKey.currentState?.pushAndRemoveUntil(
+      MaterialPageRoute(builder: (context) => const splashscreen()),
+      (route) => false,
+    );
+  }
+}

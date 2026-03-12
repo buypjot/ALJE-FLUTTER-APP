@@ -1,0 +1,38 @@
+  // Helper to handle Django Login
+  Future<int> _djangoLogin({required bool force}) async {
+    try {
+      final response = await http.post(
+        Uri.parse('http://192.168.10.110:8012/api/login/'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'username': _usernameController.text.trim(),
+          'password': _passwordController.text,
+          'confirm_force': force,
+        }),
+      );
+
+      if (response.statusCode == 200) {
+        return 200;
+      } else if (response.statusCode == 409) {
+        return 409; // Conflict (Already logged in)
+      } else {
+        // Show error for other statuses
+        String msg = "Login Failed";
+        if (response.statusCode == 401) {
+          msg = "Invalid Credentials (Internal)";
+        } else {
+          try {
+            final data = jsonDecode(response.body);
+            if (data['message'] != null) msg = data['message'];
+          } catch (_) {
+            msg = "Server Error: ${response.statusCode}";
+          }
+        }
+        showErrorMessage(context, msg);
+        return response.statusCode;
+      }
+    } catch (e) {
+      showErrorMessage(context, "Connection Error: $e");
+      return 500;
+    }
+  }
