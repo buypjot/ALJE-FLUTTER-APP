@@ -1885,17 +1885,17 @@ class _MyHomePageState extends State<MyHomePage> {
 // Manual save
   Future<void> manuallySaveConnections() async {
     final connections = [
-      // {
-      //   "name": "Test",
-      //   "outboundendpoint": 'http://aljewitpc1.alj.com:8006/NewOutbound',
-      //   "inboundendpoint": 'http://aljewitpc1.alj.com:8006/Inbound',
-      //   "locationmappingendpoint":
-      //       'http://aljewitpc1.alj.com:8006/Location_Mapping',
-      //   "oracleEndpoint": 'http://aljewitpc1.alj.com:8012',
-      //   "status": "Active",
-      //   "endpointVerified": true,
-      //   "oracleEndpointVerified": false,
-      // }
+      {
+        "name": "Test",
+        "outboundendpoint": 'http://aljewitpc1.alj.com:8006/NewOutbound',
+        "inboundendpoint": 'http://aljewitpc1.alj.com:8006/Inbound',
+        "locationmappingendpoint":
+            'http://aljewitpc1.alj.com:8006/Location_Mapping',
+        "oracleEndpoint": 'http://aljewitpc1.alj.com:8012',
+        "status": "Active",
+        "endpointVerified": true,
+        "oracleEndpointVerified": false,
+      }
       //   {
       //     "name": "BUYP",
       //     "outboundendpoint": 'http://192.168.10.131:8004/NewOutbound',
@@ -1908,17 +1908,7 @@ class _MyHomePageState extends State<MyHomePage> {
       //     "oracleEndpointVerified": false,
       //   }
       // ];
-      {
-        "name": "Production",
-        "outboundendpoint": 'http://aljebapp.alj.com:8015/NewOutbound',
-        "inboundendpoint": 'http://aljebapp.alj.com:8015/Inbound',
-        "locationmappingendpoint":
-            'http://aljebapp.alj.com:8015/Location_Mapping',
-        "oracleEndpoint": 'http://aljebapp.alj.com:8010',
-        "status": "Active",
-        "endpointVerified": true,
-        "oracleEndpointVerified": false,
-      }
+
     ];
 
     await saveConnections(connections);
@@ -2024,11 +2014,11 @@ class _MyHomePageState extends State<MyHomePage> {
       });
     } else if (descriptionController.text.trim() == "Production") {
       setState(() {
-        apiIpController.text = 'http://aljebapp.alj.com:8015/NewOutbound';
-        inboundIpController.text = 'http://aljebapp.alj.com:8015/Inbound';
+        apiIpController.text = 'http://aljewitpc1.alj.com:8015/NewOutbound';
+        inboundIpController.text = 'http://aljewitpc1.alj.com:8015/Inbound';
         locationMappingIpController.text =
-            'http://aljebapp.alj.com:8015/Location_Mapping';
-        oracleIpController.text = 'http://aljebapp.alj.com:8010';
+            'http://aljewitpc1.alj.com:8015/Location_Mapping';
+        oracleIpController.text = 'http://aljewitpc1.alj.com:8010';
       });
     } else if (descriptionController.text.trim() == "Buyp") {
       setState(() {
@@ -5265,11 +5255,11 @@ class _InactivityListenerState extends State<InactivityListener> {
 //       // }
 //       {
 //         "name": "Production",
-//         "outboundendpoint": 'http://aljebapp.alj.com:8015/NewOutbound',
-//         "inboundendpoint": 'http://aljebapp.alj.com:8015/Inbound',
+//         "outboundendpoint": 'http://aljewitpc1.alj.com:8015/NewOutbound',
+//         "inboundendpoint": 'http://aljewitpc1.alj.com:8015/Inbound',
 //         "locationmappingendpoint":
-//             'http://aljebapp.alj.com:8015/Location_Mapping',
-//         "oracleEndpoint": 'http://aljebapp.alj.com:8010',
+//             'http://aljewitpc1.alj.com:8015/Location_Mapping',
+//         "oracleEndpoint": 'http://aljewitpc1.alj.com:8010',
 //         "status": "Active",
 //         "endpointVerified": true,
 //         "oracleEndpointVerified": false,
@@ -5379,11 +5369,11 @@ class _InactivityListenerState extends State<InactivityListener> {
 //       });
 //     } else if (descriptionController.text.trim() == "Production") {
 //       setState(() {
-//         apiIpController.text = 'http://aljebapp.alj.com:8015/NewOutbound';
-//         inboundIpController.text = 'http://aljebapp.alj.com:8015/Inbound';
+//         apiIpController.text = 'http://aljewitpc1.alj.com:8015/NewOutbound';
+//         inboundIpController.text = 'http://aljewitpc1.alj.com:8015/Inbound';
 //         locationMappingIpController.text =
-//             'http://aljebapp.alj.com:8015/Location_Mapping';
-//         oracleIpController.text = 'http://aljebapp.alj.com:8010';
+//             'http://aljewitpc1.alj.com:8015/Location_Mapping';
+//         oracleIpController.text = 'http://aljewitpc1.alj.com:8010';
 //       });
 //     } else if (descriptionController.text.trim() == "Buyp") {
 //       setState(() {
